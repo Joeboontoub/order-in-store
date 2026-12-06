@@ -58,6 +58,12 @@ Requirements: Node.js 24, Java 21+ (Firestore emulator). CI runs the first three
 8. **Do not weaken the repository protection.** Keep CI least-privilege (`permissions: contents: read`), without
    secrets or deploy steps, keep actions pinned to full commit SHAs, and do not remove the `check-build` job,
    which the `main` ruleset requires. Why: the repository is public.
+9. **Ask the maintainer before anything hard to undo or visible to others**: any `firebase deploy` (rules or pages)
+   or `wrangler deploy`, changing Worker secrets, touching the real Firestore data, pushing, force-pushing, deleting
+   files or branches, and merging pull requests.
+   Explain what will happen and wait for a yes; approval for one action does not cover the next.
+   Why: the shop's real orders, stock and customer data live in production; a bad deploy or data change hits
+   customers immediately and cannot be undone with a commit.
 
 ## Workflow
 
