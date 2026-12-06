@@ -4,11 +4,13 @@
   "type": "module",
   "description": "Firestore security rules tests (run against the local emulator, never the real database)",
   "scripts": {
-    "test": "firebase emulators:exec --only firestore --project demo-jojutjan \"node shop-rules.test.mjs && node bot-rules.test.mjs\""
+    "test": "npx --yes firebase-tools@15.38.1 emulators:exec --only firestore --project demo-jojutjan \"node shop-rules.test.mjs && node bot-rules.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
-    "firebase": "^13.4.0",
-    "firebase-tools": "^15.38.1"
+    "firebase": "^13.4.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
   }
 }

@@ -104,7 +104,7 @@ tests/               ชุดทดสอบกฎ (Firebase Emulator)
 ```
 
 ### วิธีรันและทดสอบ
-**สิ่งที่ต้องมี:** Node.js 24, Java 21+ (สำหรับ Emulator) ไม่ต้องติดตั้ง Firebase CLI แยก เพราะอยู่ใน `tests/` แล้ว
+**สิ่งที่ต้องมี:** Node.js 24, Java 21+ (สำหรับ Emulator) ไม่ต้องติดตั้ง Firebase CLI แยก เพราะ `npm test` เรียกเวอร์ชันที่กำหนดไว้ผ่าน `npx` ให้เอง
 
 ```bash
 # ทดสอบกฎ Firestore (รันบน Emulator ในเครื่อง ไม่แตะฐานข้อมูลจริง)
@@ -182,7 +182,7 @@ tests/               rules tests (Firebase Emulator)
 ```
 
 ### Run and test
-Requirements: Node.js 24 and Java 21+ for the emulator. The Firebase CLI is installed in `tests/`.
+Requirements: Node.js 24 and Java 21+ for the emulator. No global Firebase CLI needed: `npm test` runs a pinned version through `npx`.
 ```bash
 cd tests && npm install && npm test          # rules tests on the local emulator
 firebase emulators:start --only hosting      # serve the site locally (pages still use the real database)
