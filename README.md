@@ -10,10 +10,17 @@
   <img src="https://img.shields.io/badge/Firebase-Firestore%20%7C%20Auth%20%7C%20Hosting-FFCA28?logo=firebase&logoColor=black" alt="Firebase">
   <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
   <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap">
+  <br>
+  <a href="https://github.com/Joeboontoub/order-in-store/actions/workflows/ci.yml"><img src="https://github.com/Joeboontoub/order-in-store/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20(code%20only)-blue" alt="License: MIT (code only)"></a>
 </p>
 
 <p align="center">
   <a href="https://jojutjan.web.app"><b>🌐 jojutjan.web.app</b></a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md"><b>🤝 วิธีร่วมพัฒนา / Contributing</b></a>
+  &nbsp;·&nbsp;
+  <a href="SECURITY.md"><b>🔒 Security</b></a>
   &nbsp;·&nbsp;
   <a href="#english">English ↓</a>
 </p>
@@ -97,7 +104,7 @@ tests/               ชุดทดสอบกฎ (Firebase Emulator)
 ```
 
 ### วิธีรันและทดสอบ
-**สิ่งที่ต้องมี:** Node.js 20+, Firebase CLI (`npm i -g firebase-tools`), Java 11+ (สำหรับ Emulator)
+**สิ่งที่ต้องมี:** Node.js 24, Java 21+ (สำหรับ Emulator) ไม่ต้องติดตั้ง Firebase CLI แยก เพราะอยู่ใน `tests/` แล้ว
 
 ```bash
 # ทดสอบกฎ Firestore (รันบน Emulator ในเครื่อง ไม่แตะฐานข้อมูลจริง)
@@ -117,6 +124,13 @@ npx wrangler deploy
 - แก้ระบบที่ใช้งานจริงต้องทำทีละขั้น: สำรองข้อมูลก่อน ทดสอบบน Emulator / Preview Channel แล้วค่อยขึ้นจริง
 - ลดขนาดเว็บจาก ~307 MB เหลือ ~27 MB ด้วยการย่อรูปตามขนาดที่แสดงจริง
 
+### เทคโนโลยีที่ใช้
+HTML · CSS · JavaScript · Bootstrap 5 · Firebase (Firestore, Authentication, Hosting) · Cloudflare Workers · Telegram Bot API · html2canvas · Firebase Emulator Suite
+
+### สัญญาอนุญาต
+โค้ดใช้สัญญาอนุญาต [MIT](LICENSE) **ยกเว้นรูป วิดีโอ เสียง ชื่อร้าน และโลโก้** (รายละเอียดอยู่ท้ายไฟล์ LICENSE)
+ร่วมพัฒนา: [CONTRIBUTING.md](CONTRIBUTING.md) · ความปลอดภัย: [SECURITY.md](SECURITY.md) · สำหรับ AI agent: [AGENTS.md](AGENTS.md)
+
 ---
 
 <a id="english"></a>
@@ -125,6 +139,15 @@ npx wrangler deploy
 
 ### Background
 I ran a small homemade sandwich shop, **Faa Homemade**, and built this system for it. Before, online orders came in through chat and walk-in sales were written by hand, so **the two stock counts never matched** and daily totals took manual work. Now every channel **deducts from one shared stock in real time**, and new orders alert my phone.
+
+### How the shop works
+```
+Add products ──▶ Shared stock (Firestore) ◀──┬── Walk-in sales / manual stock cut (staff)
+                                              └── Customers order online (storefront → cart)
+                                                         ├──▶ 📱 Telegram alert (via Cloudflare Worker)
+                                                         └──▶ Order management page (updates instantly)
+Sales summary ──▶ Saved as an image for the person buying supplies
+```
 
 ### Features
 **Customers (no login):** live stock with colour-coded availability, cart with over-stock protection, and "view my bill" by phone number (results are partly masked).
@@ -145,8 +168,21 @@ See the diagram in the Thai section: static pages on Firebase Hosting, Firestore
 
 The rules are covered by **55 automated tests** (`tests/`) for both what must be allowed and what must be denied.
 
+### Project structure
+```
+public/              the pages (Firebase Hosting)
+├─ index.html        storefront        ├─ orders.html    order management
+├─ cart.html         cart / checkout   ├─ products.html  product editor
+├─ login.html        staff login       ├─ stock.html     manual stock cut
+├─ css/theme.css     shared theme      └─ summary.html   sales summary
+└─ js/               firebase-config, staff-auth, escape-html, shop-api
+worker/              Cloudflare Worker: Telegram alerts + bill lookup
+firestore.rules      database security rules
+tests/               rules tests (Firebase Emulator)
+```
+
 ### Run and test
-Requirements: Node.js 20+, Firebase CLI, Java 11+ for the emulator.
+Requirements: Node.js 24 and Java 21+ for the emulator. The Firebase CLI is installed in `tests/`.
 ```bash
 cd tests && npm install && npm test          # rules tests on the local emulator
 firebase emulators:start --only hosting      # serve the site locally (pages still use the real database)
@@ -160,3 +196,7 @@ cd worker && npx wrangler deploy             # after setting the four secrets wi
 
 ### Tech stack
 HTML · CSS · JavaScript · Bootstrap 5 · Firebase (Firestore, Authentication, Hosting) · Cloudflare Workers · Telegram Bot API · html2canvas · Firebase Emulator Suite
+
+### License
+The code is [MIT](LICENSE) licensed, **except the photos, video, sounds, shop name and logo** (see the end of the LICENSE file).
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md) · AI agents: [AGENTS.md](AGENTS.md)

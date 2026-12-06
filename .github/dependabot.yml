@@ -1,0 +1,22 @@
+# Weekly update pull requests for the npm packages (rules tests and Cloudflare Worker) and for
+# the GitHub Actions used in CI. Security fixes are opened as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: [/tests, /worker]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for all minor/patch updates instead of one PR per package.
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore

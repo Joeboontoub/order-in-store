@@ -72,3 +72,6 @@ node_modules/
 
 # Visual Studio
 .vs/
+
+# Worker dry-run build output (CI)
+worker/dist/

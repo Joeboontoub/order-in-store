@@ -1,0 +1,10 @@
+# Who is asked to review each part of the repository.
+# The maintainer reviews everything; add teammates per path as the team grows.
+*                    @Joeboontoub
+
+# Security-critical: database access rules, the Worker that holds the Telegram token, hosting and CI.
+/firestore.rules     @Joeboontoub
+/tests/              @Joeboontoub
+/worker/             @Joeboontoub
+/firebase.json       @Joeboontoub
+/.github/            @Joeboontoub
