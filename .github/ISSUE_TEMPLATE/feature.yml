@@ -1,0 +1,34 @@
+name: ขอเพิ่มหรือเปลี่ยน / Feature request
+description: ฟีเจอร์ใหม่หรือการปรับปรุง / A new feature or an improvement
+title: "Add: <English> / เพิ่ม: <ไทย>"
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        กรอกเป็นภาษาไทยหรืออังกฤษก็ได้ ผู้ดูแลจะเติมอีกภาษาให้
+        Write in Thai or English; the maintainer will add the other language.
+  - type: textarea
+    id: what
+    attributes:
+      label: ต้องการอะไร / What
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ทำไม เพื่อใคร (ลูกค้า, พนักงาน, เจ้าของร้าน) / Why, and for whom (customers, staff, owner)
+    validations:
+      required: true
+  - type: checkboxes
+    id: data
+    attributes:
+      label: ข้อมูล / Data
+      options:
+        - label: ต้องแก้ firestore.rules หรือเก็บข้อมูลลูกค้าเพิ่ม / Needs firestore.rules changes or stores more customer data
+  - type: textarea
+    id: done
+    attributes:
+      label: เสร็จเมื่อ / Done when
+      placeholder: |
+        - [ ] ...

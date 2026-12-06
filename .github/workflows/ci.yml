@@ -1,0 +1,58 @@
+# Runs on every pull request and on main. The ruleset on main requires the "check-build" job to pass.
+# It checks the bilingual docs, runs the Firestore security rules tests on the local emulator
+# (never the real database), and builds the Cloudflare Worker without deploying it.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this workflow only needs to read the code. It has no secrets and deploys nothing.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to a full commit SHA (not a tag) so a moved or hijacked tag
+      # cannot change what runs. Dependabot keeps the SHAs up to date.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            tests/package-lock.json
+            worker/package-lock.json
+
+      # The Firestore emulator runs on Java.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Bilingual docs
+        run: node scripts/check-bilingual.mjs
+
+      - name: Firestore rules tests (emulator)
+        working-directory: tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Worker build (dry run, no deploy)
+        working-directory: worker
+        run: |
+          npm ci
+          npx wrangler deploy --dry-run --outdir dist

@@ -1,0 +1,50 @@
+name: แจ้งปัญหา / Bug report
+description: หน้าร้านหรือหน้าพนักงานทำงานผิด / The storefront or a staff page works wrong
+title: "Fix: <English> / แก้: <ไทย>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        กรอกเป็นภาษาไทยหรืออังกฤษก็ได้ ผู้ดูแลจะเติมอีกภาษาให้
+        Write in Thai or English; the maintainer will add the other language.
+
+        ⚠️ ห้ามใส่ชื่อหรือเบอร์โทรลูกค้า รหัสผ่าน หรือ token / Do not include customer names or phone numbers, passwords or tokens.
+        ช่องโหว่ด้านความปลอดภัยให้แจ้งตาม SECURITY.md / Report security issues as described in SECURITY.md.
+  - type: dropdown
+    id: page
+    attributes:
+      label: หน้าที่มีปัญหา / Page
+      options:
+        - index.html (หน้าร้าน / storefront)
+        - cart.html (ตะกร้า / cart)
+        - orders.html
+        - products.html
+        - stock.html
+        - summary.html
+        - login.html
+        - Worker / Telegram
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: เกิดอะไรขึ้น / What happened
+      description: สิ่งที่เห็น และสิ่งที่ควรเป็น / What you saw, and what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: ขั้นตอนทำให้เกิด / Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: อุปกรณ์และเบราว์เซอร์ / Device and browser
+      placeholder: Android Chrome, iPhone Safari, LINE in-app browser, ...
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: ภาพหน้าจอ (ปิดข้อมูลลูกค้าก่อน) / Screenshots (hide customer data first)
